@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: opensearch-data
+  namespace: opensearch
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      role: data
+  template:
+    metadata:
+      labels:
+        role: data
+    spec:
+      containers:
+      - name: opensearch
+        image: opensearchproject/opensearch:2.11.0
+        ports:
+        - containerPort: 9200
+        env:
+        - name: cluster.name
+          value: opensearch-cluster
+        - name: node.roles
+          value: data
+        - name: discovery.seed_hosts
+          value: opensearch-master
+        - name: network.host
+          value: 0.0.0.0
