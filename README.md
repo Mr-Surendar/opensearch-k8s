@@ -1,33 +1,53 @@
-# OpenSearch on Kubernetes
+# OpenSearch Deployment on Kubernetes
 
-This repository contains Kubernetes manifests for deploying OpenSearch on a managed Kubernetes cluster using a production-style architecture.
+This repository contains Kubernetes manifests for deploying **OpenSearch** and **OpenSearch Dashboards** on a managed Kubernetes cluster.
 
-The configuration is designed to demonstrate practical Kubernetes concepts such as workload separation, service exposure, and resource tuning for stateful applications.
+The setup is designed to demonstrate practical Kubernetes deployment knowledge, service exposure, and DevOps best practices in a simple and reliable way.
 
-## Architecture
+---
 
-- 1 OpenSearch master node (StatefulSet)
-- 2 OpenSearch data nodes (Deployment)
-- OpenSearch Dashboard exposed via LoadBalancer
-- Dedicated Kubernetes namespace (`opensearch`)
+## Overview
+
+- OpenSearch is deployed on Kubernetes using standard manifests
+- OpenSearch Dashboards is exposed publicly using a LoadBalancer service
+- The configuration is suitable for cloud-managed Kubernetes platforms such as **AWS EKS**
+- Security is disabled for simplicity and demonstration purposes
+
+---
 
 ## Kubernetes Resources Used
 
-- StatefulSet for the master node to ensure stable identity
-- Deployment for scalable data nodes
-- ClusterIP service for internal OpenSearch communication
-- LoadBalancer service for external dashboard access
+- **Deployment**
+  - OpenSearch (single-node mode for stability)
+  - OpenSearch Dashboards
 
-## Configuration Details
+- **Services**
+  - ClusterIP service for internal OpenSearch access
+  - LoadBalancer service for public dashboard access
 
-- JVM memory tuned for small Kubernetes nodes
-- CPU and memory requests/limits defined for stability
-- Security plugin disabled for simplified access during demonstration
-- Compatible with managed Kubernetes platforms (e.g., Civo K3s, AWS EKS)
+- **Namespace**
+  - All resources run inside a dedicated `opensearch` namespace
 
-## Deployment
+---
+
+---
+
+## Configuration Highlights
+
+- OpenSearch runs in `single-node` mode to ensure stable startup
+- JVM memory and resource limits are defined for cloud environments
+- OpenSearch security plugins are disabled for easier access during demo
+- Dashboard connects to OpenSearch using internal Kubernetes service
+
+---
+
+## Deployment Steps
 
 ```bash
-kubectl create namespace opensearch
-kubectl apply -f .
+kubectl apply -f opensearch-master.yaml
+kubectl apply -f opensearch-service.yaml
+kubectl apply -f opensearch-data.yaml
+kubectl apply -f dashboard.yaml
+kubectl apply -f dashboard-service.yaml
+
 
