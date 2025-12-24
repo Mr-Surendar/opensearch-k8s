@@ -24,8 +24,8 @@ spec:
           value: opensearch-cluster
         - name: node.roles
           value: master
-        - name: discovery.seed_hosts
-          value: opensearch-master
+        - name: discovery.type
+          value: single-node
         - name: network.host
           value: 0.0.0.0
         - name: plugins.security.disabled
