@@ -4,8 +4,9 @@ metadata:
   name: opensearch
   namespace: opensearch
 spec:
+  type: ClusterIP
   selector:
-    role: data
+    app: opensearch
   ports:
   - port: 9200
     targetPort: 9200
